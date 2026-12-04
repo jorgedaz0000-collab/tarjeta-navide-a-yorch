@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:white;
+  text-align:center;
+  background:radial-gradient(circle at top,#164d43,#061d27 75%);
+  overflow-x:hidden;
+  padding:25px 12px;
+}
+
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.lights{
+  font-size:25px;
+  letter-spacing:9px;
+  animation:blink 1s infinite alternate;
+  margin:10px;
+}
+
+@keyframes blink{
+  from{filter:brightness(.5);}
+  to{filter:brightness(2);text-shadow:0 0 15px gold;}
+}
+
+.card{
+  max-width:430px;
+  margin:15px auto;
+  padding:25px 18px;
+  background:linear-gradient(145deg,#123b36,#071e29);
+  border:3px solid #d8b45a;
+  border-radius:25px;
+  box-shadow:0 0 30px #d6aa43;
+  animation:appear 1.5s ease;
+  position:relative;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:scale(.7);}
+  to{opacity:1;transform:scale(1);}
+}
+
+h1{
+  color:#ffdf80;
+  font-size:35px;
+  margin:15px 0;
+  text-shadow:0 0 15px gold;
+}
+
+.subtitle{
+  color:#f9e9bd;
+  font-size:17px;
+  margin-bottom:18px;
+}
+
+.tree{
+  font-size:65px;
+  animation:swing 3s infinite ease-in-out;
+}
+
+@keyframes swing{
+  0%,100%{transform:rotate(-5deg);}
+  50%{transform:rotate(5deg);}
+}
+
+.photo-frame{
+  width:220px;
+  height:250px;
+  margin:20px auto;
+  padding:7px;
+  border:4px solid #e6c36c;
+  border-radius:18px;
+  background:#102d27;
+  box-shadow:0 0 20px gold;
+  overflow:hidden;
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  display:none;
+}
+
+.placeholder{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:#f4dfa3;
+  gap:12px;
+}
+
+.placeholder span{
+  font-size:55px;
+}
+
+input[type=file]{
+  display:none;
+}
+
+.upload{
+  display:inline-block;
+  background:linear-gradient(45deg,#d6a83e,#fff0a9);
+  color:#30210b;
+  padding:13px 20px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px;
+  box-shadow:0 0 15px #d6aa43;
+}
+
+.message{
+  font-size:18px;
+  line-height:1.7;
+  color:#fff4d5;
+  margin:20px 5px;
+}
+
+.highlight{
+  color:#ffdf80;
+  font-weight:bold;
+}
+
+.quote{
+  padding:15px;
+  margin:18px 0;
+  border-top:1px solid #d6aa43;
+  border-bottom:1px solid #d6aa43;
+  font-style:italic;
+  line-height:1.6;
+}
+
+.footer{
+  color:#e7c878;
+  font-size:14px;
+  margin-top:20px;
+}
+
+button{
+  border:0;
+  background:#a92121;
+  color:white;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:15px;
+  margin:8px;
+  cursor:pointer;
+}
+
+button:active,.upload:active{
+  transform:scale(.94);
+}
+
+.gift{
+  font-size:35px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  50%{transform:translateY(-10px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="lights">🔴 🟡 🟢 🔴 🟡 🟢</div>
+
+<div class="card">
+
+<div class="tree">🎄</div>
+
+<h1>¡Feliz Navidad!</h1>
+
+<p class="subtitle">
+Una época para compartir, agradecer y volver a soñar.
+</p>
+
+<div class="photo-frame">
+
+<div class="placeholder" id="placeholder">
+<span>📸</span>
+<p>Tu fotografía aquí</p>
+</div>
+
+<img id="preview" alt="Fotografía de mi compañero">
+
+</div>
+
+<label for="photo" class="upload">
+📂 Seleccionar fotografía
+</label>
+
+<input type="file" id="photo" accept="image/*">
+
+<div class="message">
+
+<p>
+Que esta Navidad esté llena de
+<span class="highlight">alegría, paz y esperanza.</span>
+</p>
+
+<div class="quote">
+"Que nunca falten motivos para sonreír,
+sueños por cumplir y personas con quienes
+compartir los mejores momentos."
+</div>
+
+<p>
+Recuerda que cada día es una nueva oportunidad
+para crecer, aprender y alcanzar tus metas.
+</p>
+
+<p style="margin-top:15px">
+Que la magia de estas fiestas ilumine tu camino
+y que el próximo año llegue cargado de éxitos,
+salud y muchas bendiciones.
+</p>
+
+</div>
+
+<div class="gift">🎁 🎅 🎁</div>
+
+<h2 style="color:#ffdf80;margin:15px">
+¡Mis mejores deseos para ti!
+</h2>
+
+<div class="footer">
+Con cariño y los mejores deseos ❤️<br>
+Navidad 2026
+</div>
+
+</div>
+
+<button onclick="window.print()">🖨️ Guardar tarjeta</button>
+
+<script>
+
+// Seleccionar fotografía desde el celular
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const placeholder = document.getElementById("placeholder");
+
+photo.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file && file.type.startsWith("image/")){
+const reader=new FileReader();
+
+reader.onload=function(e){
+preview.src=e.target.result;
+preview.style.display="block";
+placeholder.style.display="none";
+};
+
+reader.readAsDataURL(file);
+}
+
+});
+
+// Crear nieve animada
+for(let i=0;i<65;i++){
+
+const snow=document.createElement("div");
+
+snow.className="snow";
+snow.innerHTML="❄";
+
+snow.style.left=Math.random()*100+"vw";
+snow.style.fontSize=(Math.random()*15+8)+"px";
+snow.style.animationDuration=(Math.random()*7+5)+"s";
+snow.style.animationDelay=Math.random()*8+"s";
+snow.style.opacity=Math.random();
+
+document.body.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>
